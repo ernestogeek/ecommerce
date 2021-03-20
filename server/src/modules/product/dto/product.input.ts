@@ -1,26 +1,34 @@
-import { Field, Float, InputType, Int } from '@nestjs/graphql';
-import { Product } from '../schemas/product.schema';
+import { Field, Float, ID, InputType, Int } from '@nestjs/graphql';
 
 @InputType()
-export class ProductInput extends Product {
-	@Field()
+export class ProductInput {
+	@Field(() => ID)
+	_id: string;
+
+	@Field(() => String)
 	name: string;
-
-	@Field()
-	brand: string;
-
-	@Field()
-	category: string;
-
-	@Field()
-	description: string;
 
 	@Field(() => String)
 	image: string;
 
+	@Field(() => String)
+	brand: string;
+
+	@Field(() => String)
+	category: string;
+
+	@Field(() => String)
+	description: string;
+
+	@Field(() => Int, { defaultValue: 0 })
+	rating: number;
+
+	@Field(() => Int, { defaultValue: 0 })
+	numReviews: number;
+
 	@Field(() => Float)
 	price: number;
 
-	@Field(() => Int, { nullable: true, defaultValue: 0 })
+	@Field(() => Int, { defaultValue: 0 })
 	countInStock: number;
 }
