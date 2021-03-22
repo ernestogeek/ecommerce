@@ -1,7 +1,6 @@
-import { MetaTags } from 'src/components/MetaTags';
+import { MetaTags } from 'src/app/components/Layouts/MetaTags';
 
 export default function Home() {
-  console.log('haha');
   return (
     <div>
       <MetaTags title="Home" />
