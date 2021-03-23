@@ -3,6 +3,7 @@ import Loader from '../Loader';
 import Slider from 'react-slick';
 import { Product, useLatestProductsQuery } from 'src/generated/graphql';
 import { ProductComponent } from '../Product/Product';
+import Link from 'next/link';
 
 export const HomeLatestProduct = () => {
   const { data, loading } = useLatestProductsQuery();
@@ -76,7 +77,16 @@ export const HomeLatestProduct = () => {
 
   return (
     <div className="pt-5">
-      <h2 className="text-center">New Release</h2>
+      <div className="d-flex justify-content-between">
+        <h3 className="">New Release</h3>
+        <div>
+          <Link href="/" passHref>
+            <a>
+              <small>Read More</small>
+            </a>
+          </Link>
+        </div>
+      </div>
 
       <div className="">
         <Slider {...settings} className="">
