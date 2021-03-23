@@ -3,6 +3,7 @@ import Loader from '../Loader';
 import Slider from 'react-slick';
 import { Product, useLatestProductsQuery } from 'src/generated/graphql';
 import { ProductComponent } from '../Product/Product';
+import Link from 'next/link';
 
 export const HomeLatestProduct = () => {
   const { data, loading } = useLatestProductsQuery();
@@ -12,14 +13,37 @@ export const HomeLatestProduct = () => {
     setProducts(data?.latestProducts as Product[]);
   }, [data, loading]);
 
+  interface ArrowProps {
+    onClick?: () => void;
+  }
+  const NextArrow: React.FC<ArrowProps> = props => {
+    const { onClick } = props;
+    return (
+      <div className={'icon-related next'} onClick={onClick}>
+        <i className="fas fa-arrow-circle-right"></i>
+      </div>
+    );
+  };
+
+  const PrevArrow: React.FC<ArrowProps> = props => {
+    const { onClick } = props;
+    return (
+      <div className={'icon-related prev'} onClick={onClick}>
+        <i className="fas fa-arrow-circle-left"></i>
+      </div>
+    );
+  };
+
   const settings = {
     dots: false,
     infinite: true,
     slidesToShow: 6,
     slidesToScroll: 6,
+    nextArrow: <NextArrow />,
+    prevArrow: <PrevArrow />,
     responsive: [
       {
-        breakpoint: 1400,
+        breakpoint: 992,
         settings: {
           slidesToShow: 5,
           slidesToScroll: 5,
@@ -28,15 +52,15 @@ export const HomeLatestProduct = () => {
       {
         breakpoint: 768,
         settings: {
-          slidesToShow: 4,
-          slidesToScroll: 4,
+          slidesToShow: 3,
+          slidesToScroll: 3,
         },
       },
       {
         breakpoint: 510,
         settings: {
-          slidesToShow: 3,
-          slidesToScroll: 3,
+          slidesToShow: 2,
+          slidesToScroll: 2,
         },
       },
       {
@@ -49,21 +73,28 @@ export const HomeLatestProduct = () => {
     ],
   };
 
+  if (loading) return <Loader />;
+
   return (
     <div className="pt-5">
-      <h2 className="text-center">Latest Product</h2>
-
-      {loading && <Loader />}
-
-      {!loading && products && (
-        <div className="related">
-          <Slider {...settings}>
-            {products.length > 0
-              ? products.map(item => <ProductComponent product={item} key={item._id} />)
-              : null}
-          </Slider>
+      <div className="d-flex justify-content-between">
+        <h3 className="">New Release</h3>
+        <div>
+          <Link href="/" passHref>
+            <a>
+              <small>Read More</small>
+            </a>
+          </Link>
         </div>
-      )}
+      </div>
+
+      <div className="">
+        <Slider {...settings} className="">
+          {!loading && products?.length > 0
+            ? products.map(item => <ProductComponent product={item} key={item._id} />)
+            : null}
+        </Slider>
+      </div>
     </div>
   );
 };
