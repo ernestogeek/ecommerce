@@ -1,13 +1,26 @@
+import { GetServerSideProps } from 'next';
+import React from 'react';
+import { MainLayout } from 'src/app/components/Layouts/MainLayout';
 import { MetaTags } from 'src/app/components/Layouts/MetaTags';
+import { AllProducts } from 'src/app/components/Products/AllProducts';
+import { Product } from 'src/generated/graphql';
+import { getAllProducts } from 'src/utils/getAllProducts';
 
-export default function ProductsPage() {
+interface Props {
+  products: Product[];
+}
+export default function ProductsPage(props: Props) {
   return (
-    <>
+    <MainLayout>
       <MetaTags title="Products" />
-
-      <main>
-        <h1>Products</h1>
-      </main>
-    </>
+      <div className="container-1400">
+        <AllProducts products={props.products} />
+      </div>
+    </MainLayout>
   );
 }
+
+export const getServerSideProps: GetServerSideProps = async ({ query }) => {
+  const products = await getAllProducts(query);
+  return { props: { products } };
+};
